@@ -1,18 +1,19 @@
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 const blocks = [
   {
-    emoji: "🎵",
+    icon: "music" as const,
     title: "Música",
     description: "Música para acompanhar a noite.",
   },
   {
-    emoji: "📺",
+    icon: "tv" as const,
     title: "TV",
     description: "Acompanhe os jogos e seus programas favoritos.",
   },
   {
-    emoji: "🎱",
+    icon: "billiard" as const,
     title: "Sinuca",
     description: "Quatro mesas para desafiar os amigos.",
   },
@@ -48,9 +49,9 @@ export default function MusicTV() {
               key={index}
               className="bg-charcoal-900 border border-charcoal-700 rounded p-8 md:p-10 text-center group hover:border-felt-600/40 transition-colors duration-300"
             >
-              <span className="text-5xl block mb-6" aria-hidden="true">
-                {block.emoji}
-              </span>
+              <div className="mb-6 flex justify-center text-felt-400">
+                <BrandIcon name={block.icon} size={52} />
+              </div>
               <h3 className="font-display text-2xl md:text-3xl tracking-wider text-cream mb-4">
                 {block.title}
               </h3>

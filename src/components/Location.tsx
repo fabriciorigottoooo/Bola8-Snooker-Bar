@@ -1,5 +1,6 @@
 import { barData } from "../data";
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 export default function Location() {
   const { ref, isVisible } = useInView();
@@ -34,8 +35,9 @@ export default function Location() {
               <p className="text-cream-dark">
                 {barData.address.city} — {barData.address.state}
               </p>
-              <p className="text-sm text-cream-dark mt-3">
-                📍 {barData.address.reference}
+              <p className="text-sm text-cream-dark mt-3 inline-flex items-center gap-2">
+                <BrandIcon name="map" className="text-felt-400" size={16} />
+                {barData.address.reference}
               </p>
             </div>
 
@@ -45,22 +47,20 @@ export default function Location() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-felt-600 hover:bg-felt-500 active:bg-felt-700 text-cream px-8 py-4 text-base font-medium tracking-wider transition-colors duration-200 rounded"
             >
-              📍 COMO CHEGAR
+              <BrandIcon name="map" className="text-cream" size={18} />
+              COMO CHEGAR
             </a>
           </div>
 
-          {/* Map placeholder */}
-          <div className="bg-charcoal-800 border border-charcoal-700 rounded aspect-[4/3] flex items-center justify-center">
-            <div className="text-center text-charcoal-500 p-8">
-              <span className="text-4xl block mb-3">🗺️</span>
-              <p className="text-sm">
-                Mapa — substituir pelo Google Maps embed
-              </p>
-              <p className="text-xs mt-2 text-charcoal-600">
-                {barData.address.street}, {barData.address.city} —{" "}
-                {barData.address.state}
-              </p>
-            </div>
+          {/* Google Maps embed */}
+          <div className="bg-charcoal-800 border border-charcoal-700 rounded overflow-hidden aspect-[4/3]">
+            <iframe
+              title="Localização do Bola 8 Snooker Bar"
+              src="https://www.google.com/maps?q=Av.%20Raymundo%20Marques%20Pirangi%20SP&z=15&output=embed"
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </div>

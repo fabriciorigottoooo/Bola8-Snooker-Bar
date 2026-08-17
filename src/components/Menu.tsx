@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { barData, type MenuItem } from "../data";
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 type CategoryKey = "bebidas" | "porcoes" | "lanches";
 
-const categories: { key: CategoryKey; label: string; emoji: string }[] = [
-  { key: "bebidas", label: "Bebidas", emoji: "🍺" },
-  { key: "porcoes", label: "Porções", emoji: "🍟" },
-  { key: "lanches", label: "Lanches", emoji: "🍔" },
+const categories: { key: CategoryKey; label: string; icon: "beer" | "camera" | "phone" }[] = [
+  { key: "bebidas", label: "Bebidas", icon: "beer" },
+  { key: "porcoes", label: "Porções", icon: "camera" },
+  { key: "lanches", label: "Lanches", icon: "phone" },
 ];
 
 function MenuCard({ item }: { item: MenuItem }) {
@@ -26,7 +27,7 @@ function MenuCard({ item }: { item: MenuItem }) {
           />
         ) : (
           <div className="text-center text-charcoal-500">
-            <span className="text-3xl block mb-1">📷</span>
+            <div className="mb-1 flex justify-center"><BrandIcon name="camera" size={32} /></div>
             <span className="text-xs">Foto em breve</span>
           </div>
         )}
@@ -84,14 +85,14 @@ export default function Menu() {
             <button
               key={cat.key}
               onClick={() => setActiveCategory(cat.key)}
-              className={`px-5 py-3 text-sm font-medium tracking-wider rounded transition-all duration-200 ${
+              className={`inline-flex items-center gap-2 px-5 py-3 text-sm font-medium tracking-wider rounded transition-all duration-200 ${
                 activeCategory === cat.key
                   ? "bg-felt-600 text-cream"
                   : "bg-charcoal-800 text-cream-dark hover:bg-charcoal-700 border border-charcoal-700"
               }`}
               aria-pressed={activeCategory === cat.key}
             >
-              <span className="mr-2" aria-hidden="true">{cat.emoji}</span>
+              <BrandIcon name={cat.icon} size={16} />
               {cat.label}
             </button>
           ))}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { barData } from "../data";
+import { BrandIcon } from "./BrandIcons";
 
 const navLinks = [
   { label: "O Bola 8", href: "#experiencia" },
@@ -51,7 +52,7 @@ export default function Header() {
             className="flex items-center gap-2 group"
             aria-label="Bola 8 Snooker Bar - Início"
           >
-            <span className="text-2xl">🎱</span>
+            <BrandIcon name="billiard" className="text-felt-400" size={24} />
             <div className="flex flex-col leading-none">
               <span className="font-display text-xl md:text-2xl tracking-wider text-cream">
                 BOLA 8

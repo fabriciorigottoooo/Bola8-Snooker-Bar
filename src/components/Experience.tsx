@@ -1,24 +1,25 @@
 import { barData } from "../data";
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 const features = [
   {
-    emoji: "🎱",
+    icon: "billiard" as const,
     title: `${barData.poolTables} mesas`,
     description: "Sinuca com os amigos",
   },
   {
-    emoji: "🎵",
+    icon: "music" as const,
     title: "Música",
     description: "Som para a noite toda",
   },
   {
-    emoji: "📺",
+    icon: "tv" as const,
     title: "TV",
     description: "Jogos e programas",
   },
   {
-    emoji: "🍻",
+    icon: "beer" as const,
     title: "Bebidas & porções",
     description: "Cardápio completo",
   },
@@ -57,9 +58,9 @@ export default function Experience() {
               key={index}
               className="bg-charcoal-800 border border-charcoal-700 rounded p-6 md:p-8 text-center group hover:border-felt-600/50 transition-colors duration-300"
             >
-              <span className="text-3xl md:text-4xl block mb-4" aria-hidden="true">
-                {feature.emoji}
-              </span>
+              <div className="mb-4 flex justify-center text-felt-400">
+                <BrandIcon name={feature.icon} size={34} />
+              </div>
               <h3 className="font-display text-xl md:text-2xl tracking-wider text-cream mb-2">
                 {feature.title}
               </h3>

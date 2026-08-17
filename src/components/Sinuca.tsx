@@ -1,5 +1,6 @@
 import { barData } from "../data";
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 export default function Sinuca() {
   const { ref, isVisible } = useInView();
@@ -41,14 +42,18 @@ export default function Sinuca() {
         {/* Info cards */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-12">
           <div className="bg-charcoal-800/80 backdrop-blur-sm border border-charcoal-700 rounded px-8 py-6 text-center min-w-[200px]">
-            <span className="text-3xl block mb-2" aria-hidden="true">🎱</span>
+            <div className="mb-2 flex justify-center text-felt-400">
+              <BrandIcon name="billiard" size={30} />
+            </div>
             <span className="font-display text-3xl text-felt-400 tracking-wider block">
               {barData.poolTables}
             </span>
             <span className="text-sm text-cream-dark">mesas de sinuca</span>
           </div>
           <div className="bg-charcoal-800/80 backdrop-blur-sm border border-charcoal-700 rounded px-8 py-6 text-center min-w-[200px]">
-            <span className="text-3xl block mb-2" aria-hidden="true">🪙</span>
+            <div className="mb-2 flex justify-center text-felt-400">
+              <BrandIcon name="coin" size={30} />
+            </div>
             <span className="font-display text-2xl text-felt-400 tracking-wider block">
               {barData.poolSystem}
             </span>

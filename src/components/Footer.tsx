@@ -1,4 +1,5 @@
 import { barData } from "../data";
+import { BrandIcon } from "./BrandIcons";
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="text-center md:text-left">
             <div className="flex items-center gap-2 justify-center md:justify-start mb-4">
-              <span className="text-2xl">🎱</span>
+              <BrandIcon name="billiard" className="text-felt-400" size={28} />
               <div className="flex flex-col leading-none">
                 <span className="font-display text-2xl tracking-wider text-cream">
                   BOLA 8
@@ -19,12 +20,12 @@ export default function Footer() {
               </div>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-4 text-sm text-cream-dark">
-              <span>🎱 Sinuca</span>
-              <span>🍻 Bebidas</span>
+              <span className="inline-flex items-center gap-2"><BrandIcon name="billiard" className="text-felt-400" size={16} /> Sinuca</span>
+              <span className="inline-flex items-center gap-2"><BrandIcon name="beer" className="text-felt-400" size={16} /> Bebidas</span>
             </div>
             <div className="flex items-center justify-center md:justify-start gap-4 text-sm text-cream-dark mt-1">
-              <span>🎵 Música</span>
-              <span>📺 TV</span>
+              <span className="inline-flex items-center gap-2"><BrandIcon name="music" className="text-felt-400" size={16} /> Música</span>
+              <span className="inline-flex items-center gap-2"><BrandIcon name="tv" className="text-felt-400" size={16} /> TV</span>
             </div>
           </div>
 

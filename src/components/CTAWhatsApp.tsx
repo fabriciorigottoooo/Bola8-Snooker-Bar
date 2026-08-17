@@ -1,5 +1,6 @@
 import { barData } from "../data";
 import { useInView } from "../hooks/useInView";
+import { BrandIcon } from "./BrandIcons";
 
 export default function CTAWhatsApp() {
   const { ref, isVisible } = useInView();
@@ -42,7 +43,8 @@ export default function CTAWhatsApp() {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-3 bg-felt-600 hover:bg-felt-500 active:bg-felt-700 text-cream px-10 py-5 text-lg font-medium tracking-wider transition-colors duration-200 rounded"
         >
-          💬 CHAMAR NO WHATSAPP
+          <BrandIcon name="phone" className="text-cream" size={20} />
+          CHAMAR NO WHATSAPP
         </a>
       </div>
     </section>
